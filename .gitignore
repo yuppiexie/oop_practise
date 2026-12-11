@@ -1,0 +1,15 @@
+cat << 'EOF' > .gitignore
+*.exe
+*.obj
+*.o
+*.out
+*.dll
+*.so
+*.dylib
+*.pdb
+*.ilk
+
+.vscode/
+
+git commit
+EOF
