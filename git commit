@@ -1,0 +1,35 @@
+[33mcommit 5a716512ddf333b148ea20aba44030ce8ff65f67[m[33m ([m[1;36mHEAD -> [m[1;32mPR1[m[33m, [m[1;32mmaster[m[33m)[m
+Author: topeieotpiert <fdghfghfgh@email.com>
+Date:   Wed Dec 9 16:58:35 2026 +0200
+
+    finish2
+
+[33mcommit 36ba1efb01ccdb56c3b6ac66ffd5da56e8822970[m
+Author: topeieotpiert <fdghfghfgh@email.com>
+Date:   Wed Dec 9 16:38:57 2026 +0200
+
+    finish
+
+[33mcommit cec8488cf4a9e69aab1a31e2e680a9a75c2e9ca8[m
+Author: topeieotpiert <fdghfghfgh@email.com>
+Date:   Wed Dec 9 16:24:29 2026 +0200
+
+    overload operator ==
+
+[33mcommit 8c8b61947e3a65224665096839d25ba27bb149e1[m
+Author: topeieotpiert <fdghfghfgh@email.com>
+Date:   Wed Dec 9 16:17:10 2026 +0200
+
+    overload writing object to std::cout
+
+[33mcommit da7d7ade970a6d5d8a5f08c930bcbb5d7e2add04[m
+Author: topeieotpiert <fdghfghfgh@email.com>
+Date:   Wed Dec 9 16:01:41 2026 +0200
+
+    overload read object from std::cin
+
+[33mcommit 6ab6ee1bce89828665e6e9d7e1a2a1fb985b3bb5[m
+Author: topeieotpiert <fdghfghfgh@email.com>
+Date:   Wed Dec 9 15:33:29 2026 +0200
+
+    перший комміт

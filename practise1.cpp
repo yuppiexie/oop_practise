@@ -76,15 +76,3 @@ void Employee::print() {
     cout << "hireDate: " << hireDate << endl;
 }
 
-int main() {
-    Employee emp1;
-    emp1.input();
-    emp1.print();
-
-    Employee emp2(emp1);
-    cout << "employee:" << endl;
-    emp2.print();
-
-    _getch();
-    return 0;
-}
