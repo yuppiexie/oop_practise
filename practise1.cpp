@@ -1,7 +1,49 @@
 #include "practise1.h"
 #include <iostream>
+#include <conio.h>
 
 using namespace std;
+
+Employee::Employee() {
+    id = 0;
+    surname = "";
+    name = "";
+    position = "";
+    birthDate = "";
+    phone = "";
+    email = "";
+    salary = 0.0;
+    hireDate = "";
+}
+
+Employee::Employee(int id, string surname,string name, string position, string birthDate, string phone, string email, double salary, string hireDate ) {
+
+    this->id = id;
+    this->surname = surname;
+    this->name = name;
+    this->position = position;
+    this->birthDate = birthDate;
+    this->phone = phone;
+    this->email = email;
+    this->salary = salary;
+    this->hireDate = hireDate;
+
+}
+Employee::Employee(const Employee& other) {
+    id = other.id;
+    surname = other.surname;
+    name = other.name;
+    position = other.position;
+    birthDate = other.birthDate;
+    phone = other.phone;
+    email = other.email;
+    salary = other.salary;
+    hireDate = other.hireDate;
+
+}
+Employee::~Employee() {
+
+}
 
 void Employee::print() {
     cout << "id" << id << endl;
@@ -12,4 +54,6 @@ void Employee::print() {
     cout << "email" << email << endl;
     cout << "salary" << salary << endl;
     cout << "hireDate" << hireDate << endl;
+    
+    _getch();
 }
