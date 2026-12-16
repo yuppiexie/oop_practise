@@ -1,5 +1,6 @@
 #include "practise1.h"
 #include "practise2.h"
+#include "practise4.h"
 #include <iostream>
 #include <conio.h>
 #include <windows.h>
@@ -14,9 +15,6 @@ int main() {
     Employee emp2(emp1);
     cout << "employee:" << endl;
     emp2.print();
-
-    _getch();
-    return 0;
 
     book obj1, obj2, obj3;
     cout<< "obj1 name avtor page" << obj1;
@@ -34,6 +32,15 @@ int main() {
     else {
         cout << "obj1 =! obj2" << endl;
     }
+
+
+    Plain p1;
+    cout << "enter your data for object" << endl;
+    p1.input();
+
+    cout << "your object" << endl;
+    p1.print();
+    
     _getch();
 
     return 0;
