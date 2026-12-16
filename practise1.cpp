@@ -18,9 +18,8 @@ Employee::Employee() {
 }
 
 Employee::Employee(int id, string surname, string name, string position, string birthDate, string phone, string email, double salary, string hireDate) {
-    this->id = id;
+    BaseEntity(id,name);
     this->surname = surname;
-    this->name = name;
     this->position = position;
     this->birthDate = birthDate;
     this->phone = phone;
@@ -45,6 +44,7 @@ Employee::~Employee() {
 }
 
 void Employee::input() {
+    BaseEntity::input();
     cout << "id: ";
     cin >> id;
     cout << "surname: ";
@@ -66,6 +66,7 @@ void Employee::input() {
 }
 
 void Employee::print() {
+    BaseEntity::print();
     cout << "id: " << id << endl;
     cout << "Surname and Name: " << surname << " " << name << endl;
     cout << "position: " << position << endl;

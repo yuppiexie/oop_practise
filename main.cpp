@@ -34,12 +34,15 @@ int main() {
     }
 
 
-    Plain p1;
-    cout << "enter your data for object" << endl;
+    Plain p1, p2;
+    cout << "enter your data for object 1" << endl;
     p1.input();
+    cout << "enter your data for object 2" << endl;
+    p2.input();
 
     cout << "your object" << endl;
     p1.print();
+    p2.print();
     
     _getch();
 

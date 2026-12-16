@@ -1,10 +1,10 @@
 #pragma once 
+#include "practise4(base).h"
 #include <iostream>
 #include <string>
 
-class Plain {
+class Plain : public BaseEntity{
     public:
-    int id = 0;
     std::string departure = "";
     std::string destination = "";
     std::string flightNumber = "";
@@ -13,7 +13,7 @@ class Plain {
     int seats = 0;
 
     Plain() = default;
-    Plain(int id, const std::string& departure, const std::string& destination, const std::string& flightNumber, const std::string& departureTime, double duration, int seats );
+    Plain(int id, const std::string& name, const std::string& departure, const std::string& destination, const std::string& flightNumber, const std::string& departureTime, double duration, int seats );
 
     void input();
     void print() const;

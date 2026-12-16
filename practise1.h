@@ -1,24 +1,23 @@
 #pragma once
+#include "practise4(base).h"
 #include <string>
 
 using namespace std;
 
-class Employee {
+class Employee : public BaseEntity {
     public:
-        int id;
-        string surname;
-        string name;
-        string position;
-        string birthDate;
-        string phone;
-        string email;
-        double salary;
-        string hireDate;
+        string surname = "";
+        string position = "";
+        string birthDate = "";
+        string phone = "";
+        string email = "";
+        double salary = 0.0;
+        string hireDate = "";
 
         void input();
 
         Employee();
-        Employee(int id, string surname,string name, string position, string birthDate, string phone, string email, double salary, string hireDate );
+        Employee(int id, string name, string surname, string position, string birthDate, string phone, string email, double salary, string hireDate );
         Employee(const Employee& other);
         ~Employee();
         void print();
