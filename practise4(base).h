@@ -9,7 +9,9 @@ class BaseEntity {
 
     BaseEntity() = default;
     BaseEntity(int id, const std::string& name);
+    virtual ~BaseEntity() = default;
 
-    void input();
-    void print() const;
+    virtual void input();
+    virtual void print() const;
+    virtual void showInfo() const = 0;
 };

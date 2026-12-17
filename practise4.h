@@ -15,6 +15,7 @@ class Plain : public BaseEntity{
     Plain() = default;
     Plain(int id, const std::string& name, const std::string& departure, const std::string& destination, const std::string& flightNumber, const std::string& departureTime, double duration, int seats );
 
-    void input();
-    void print() const;
+    void input() override;
+    void print() const override;
+    void showInfo() const override;
 };

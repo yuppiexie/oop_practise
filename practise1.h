@@ -21,4 +21,5 @@ class Employee : public BaseEntity {
         Employee(const Employee& other);
         ~Employee();
         void print();
+        void showInfo() const override;
 };

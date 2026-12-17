@@ -17,8 +17,8 @@ Employee::Employee() {
     hireDate = "";
 }
 
-Employee::Employee(int id, string surname, string name, string position, string birthDate, string phone, string email, double salary, string hireDate) {
-    BaseEntity(id,name);
+Employee::Employee(int id, string surname, string name, string position, string birthDate, string phone, string email, double salary, string hireDate) 
+    : BaseEntity(id,name) {
     this->surname = surname;
     this->position = position;
     this->birthDate = birthDate;

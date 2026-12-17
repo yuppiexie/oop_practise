@@ -34,4 +34,11 @@ void Plain::print() const {
     cout << "departureTime" << departureTime << endl;
     cout << "duration" << duration << endl;
     cout << "seats" << seats << endl;
+
+}
+void Plain::showInfo() const {
+    cout << "Plain id" << id << endl;
+    cout << "name" << name << endl;
+    cout << "flightNumber=" << flightNumber << endl;
+    cout << "(" << departure << "->" << destination << ")" << endl;
 }
