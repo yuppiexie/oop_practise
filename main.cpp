@@ -3,48 +3,66 @@
 #include "practise4.h"
 #include <iostream>
 #include <conio.h>
+#define byte win_byte_t
 #include <windows.h>
+#undef bytedas
 
 using namespace std;
 
+int showMenu() {
+    int choice = 0;
+    cout << "\nchoose object\n";
+    cout << "1 Plain\n";
+    cout << "2 Employee\n";
+    cout << "your choice: ";
+    cin >> choice;
+    return choice;
+}
+
 int main() {
-    Employee emp1;
-    emp1.input();
-    emp1.print();
 
-    Employee emp2(emp1);
-    cout << "employee:" << endl;
-    emp2.print();
+    const int SIZE = 5;
+    BaseEntity* arr[SIZE] = { nullptr };
 
-    book obj1, obj2, obj3;
-    cout<< "obj1 name avtor page" << obj1;
-    cin >> obj1;
-    cout<< "obj2 name avtor page" << obj2;
-    cin >> obj2;
-    cout << "obj3 name avtor page" << obj3;
-    cin >> obj3;
-    cout << "objects" << endl;
-    cout << obj1 << endl << obj2 << endl << obj3 << endl; 
+    for (int i = 0; i < SIZE; ++i) {
+        cout << "\n - object #" << (i + 1) << " -" << endl;
+        int choice = showMenu();
 
-    if (obj1 == obj2) {
-        cout << "obj1 == obj2 " << endl;
+        if (choice == 1) {
+            Plain* p = new Plain();
+            p->input();
+            arr[i] = p;
+        } else if (choice == 2) {
+            Employee* emp = new Employee();
+            emp->input();
+            arr[i] = emp;
+        } else {
+            cout << "Wrong choise. Plain creating" << endl;
+            Plain* p = new Plain();
+            p->input();
+            arr[i] = p;
+        }
     }
-    else {
-        cout << "obj1 =! obj2" << endl;
+
+    cout << "\n New objects data" << endl;
+    for (int i = 0; i < SIZE; ++i) {
+        if (arr[i] != nullptr) {
+            arr[i]->print();
+        }
     }
 
+    cout << "\n virtual method call showInfo() " << endl;
+    for (int i = 0; i < SIZE; ++i) {
+        if (arr[i] != nullptr) {
+            arr[i]->showInfo();
+        }
+    }
 
-    Plain p1, p2;
-    cout << "enter your data for object 1" << endl;
-    p1.input();
-    cout << "enter your data for object 2" << endl;
-    p2.input();
+    for (int i = 0; i < SIZE; ++i) {
+        delete arr[i];
+        arr[i] = nullptr;
+    }
 
-    cout << "your object" << endl;
-    p1.print();
-    p2.print();
-    
     _getch();
-
     return 0;
 }

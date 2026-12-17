@@ -37,7 +37,7 @@ void Plain::print() const {
 
 }
 void Plain::showInfo() const {
-    cout << "Plain id" << id << endl;
+    cout << "polymorphism Plain id" << id << endl;
     cout << "name" << name << endl;
     cout << "flightNumber=" << flightNumber << endl;
     cout << "(" << departure << "->" << destination << ")" << endl;

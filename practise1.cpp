@@ -17,7 +17,7 @@ Employee::Employee() {
     hireDate = "";
 }
 
-Employee::Employee(int id, string surname, string name, string position, string birthDate, string phone, string email, double salary, string hireDate) 
+Employee::Employee(int id, string name, string surname, string position, string birthDate, string phone, string email, double salary, string hireDate) 
     : BaseEntity(id,name) {
     this->surname = surname;
     this->position = position;
@@ -28,7 +28,7 @@ Employee::Employee(int id, string surname, string name, string position, string 
     this->hireDate = hireDate;
 }
 
-Employee::Employee(const Employee& other) {
+Employee::Employee(const Employee& other) : BaseEntity(other.id, other.name) {
     id = other.id;
     surname = other.surname;
     name = other.name;
@@ -65,7 +65,7 @@ void Employee::input() {
     cin >> hireDate;
 }
 
-void Employee::print() {
+void Employee::print() const {
     BaseEntity::print();
     cout << "id: " << id << endl;
     cout << "Surname and Name: " << surname << " " << name << endl;
@@ -75,5 +75,13 @@ void Employee::print() {
     cout << "email: " << email << endl;
     cout << "salary: " << salary << endl;
     cout << "hireDate: " << hireDate << endl;
+
+    
+}
+
+void Employee::showInfo() const {
+    cout << "Employee: " << surname << " " << name << endl;
+    cout << "Position: " << position << endl;
+    cout << "Salary: " << salary << endl;
 }
 
