@@ -8,7 +8,8 @@
 #include "practise4.h"
 #include "practise4(base).h"
 #include <iostream>
-#include <vector>
+#include <list>
+#include <map>
 #include <algorithm>
 #include <iterator>
 #include <cstdlib>
@@ -17,135 +18,129 @@
 
 using namespace std;
 
-int showMenu() {
-    int choice = 0;
-    cout << "\nChoose object:\n";
-    cout << "1 - Plain\n";
-    cout << "2 - Employee\n";
-    cout << "Your choice: ";
-    cin >> choice;
-    return choice;
-}
-
-void printInts(const string& label, const vector<int>& v) {
-    cout << label << ": ";
-    for (int x : v) {
+void printList(const string& title, const list<int>& lst) {
+    cout << title << " (size=" << lst.size() << "): ";
+    for (int x : lst) {
         cout << x << " ";
     }
     cout << endl;
 }
 
-void printEntities(const string& label, const vector<BaseEntity*>& v) {
-    cout << "\n=== " << label << " ===" << endl;
-    if (v.empty()) {
-        cout << "[empty]" << endl;
+void printById(const map<int, BaseEntity*>& entitiesMap, int id) {
+    auto it = entitiesMap.find(id);
+    if (it == entitiesMap.end() || it->second == nullptr) {
+        cout << "Object with ID " << id << " not found." << endl;
         return;
     }
-    for (size_t i = 0; i < v.size(); ++i) {
-        if (v[i] != nullptr) {
-            v[i]->showInfo();
-        }
-    }
+    cout << "[ID " << it->first << "] ";
+    it->second->showInfo();
+}
+
+void showMenu() {
+    cout << "\n=== Menu (PR8) ===" << endl;
+    cout << "1 - Add Plain to map" << endl;
+    cout << "2 - Add Employee to map" << endl;
+    cout << "3 - Print object by ID" << endl;
+    cout << "4 - Print pair of objects by two IDs" << endl;
+    cout << "5 - Print all objects in map" << endl;
+    cout << "0 - Exit" << endl;
+    cout << "Choice: ";
 }
 
 int main() {
     srand(static_cast<unsigned int>(time(0)));
 
-    Vector<int> customVec;
-    customVec.push_back(5);
-    customVec.push_back(15);
-    customVec.push_back(25);
-    customVec.pop_back();
-    cout << "Custom Vector (size=" << customVec.getSize()
-         << ", cap=" << customVec.getCapacity()
-         << ", at(1)=" << customVec.at(1) << "): ";
-    for (int i = 0; i < customVec.getSize(); ++i) {
-        cout << customVec[i] << " ";
-    }
-    cout << endl;
+    
+    list<int> listOdd;
+    list<int> listEven;
 
-    vector<int> vOdd(10);
-    for (size_t i = 0; i < vOdd.size(); ++i) {
-        int oddNum = (rand() % 15) * 2 + 1;
-        vOdd[i] = oddNum;
-    }
-
-    vector<int> vEven;
-    vEven.reserve(10);
     for (int i = 0; i < 10; ++i) {
-        int evenNum = (rand() % 15 + 1) * 2;
-        back_insert_iterator<vector<int>> it = back_inserter(vEven);
-        *it = evenNum;
+        int oddNum = (rand() % 15) * 2 + 1;   
+        listOdd.push_back(oddNum);
+
+        int evenNum = (rand() % 15 + 1) * 2; 
+        list<int>::iterator it = listEven.end();
+        listEven.insert(it, evenNum);
     }
 
-    sort(vOdd.begin(), vOdd.end());
-    sort(vEven.begin(), vEven.end());
+    listOdd.sort();
+    listEven.sort();
 
-    vector<int> vMerged;
-    merge(vOdd.begin(), vOdd.end(), vEven.begin(), vEven.end(), back_inserter(vMerged));
+    list<int> listMerged;
+    merge(listOdd.begin(), listOdd.end(),
+          listEven.begin(), listEven.end(),
+          back_inserter(listMerged));
 
-    printInts("Odd (sorted)", vOdd);
-    printInts("Even (sorted)", vEven);
-    printInts("Merged", vMerged);
+    printList("Odd (sorted)", listOdd);
+    printList("Even (sorted)", listEven);
+    printList("Merged", listMerged);
 
-    int count = 0;
-    cout << "\nHow many objects to create: ";
-    cin >> count;
-    if (count < 0) {
-        count = 0;
-    }
+    map<int, BaseEntity*> entitiesMap;
+    int nextAutoId = 1;
 
-    vector<BaseEntity*> firstVec;
-    firstVec.reserve(count);
+    int choice = -1;
+    while (choice != 0) {
+        showMenu();
+        cin >> choice;
 
-    for (int i = 0; i < count; ++i) {
-        cout << "\nObject #" << (i + 1);
-        int choice = showMenu();
-
-        if (choice == 2) {
-            Employee* emp = new Employee();
-            emp->input();
-            firstVec.push_back(emp);
-        } else {
-            if (choice != 1) {
-                cout << "Wrong choice. Creating Plain." << endl;
+        if (choice == 1 || choice == 2) {
+            int id = 0;
+            cout << "Enter ID (or 0 for auto ID " << nextAutoId << "): ";
+            cin >> id;
+            if (id == 0) {
+                id = nextAutoId++;
             }
-            Plain* p = new Plain();
-            p->input();
-            firstVec.push_back(p);
+
+            BaseEntity* obj = nullptr;
+            if (choice == 1) {
+                Plain* p = new Plain();
+                p->input();
+                obj = p;
+            } else {
+                Employee* emp = new Employee();
+                emp->input();
+                obj = emp;
+            }
+
+            if (entitiesMap.count(id) && entitiesMap[id] != nullptr) {
+                delete entitiesMap[id];
+            }
+            entitiesMap[id] = obj;
+            cout << "Saved with ID " << id << "." << endl;
+        } else if (choice == 3) {
+            int id = 0;
+            cout << "Enter ID: ";
+            cin >> id;
+            printById(entitiesMap, id);
+        } else if (choice == 4) {
+            int id1 = 0, id2 = 0;
+            cout << "Enter first ID: ";
+            cin >> id1;
+            cout << "Enter second ID: ";
+            cin >> id2;
+            printById(entitiesMap, id1);
+            printById(entitiesMap, id2);
+        } else if (choice == 5) {
+            if (entitiesMap.empty()) {
+                cout << "Map is empty." << endl;
+            } else {
+                for (const auto& pair : entitiesMap) {
+                    cout << "[ID " << pair.first << "] ";
+                    if (pair.second != nullptr) {
+                        pair.second->showInfo();
+                    }
+                }
+            }
+        } else if (choice != 0) {
+            cout << "Wrong choice." << endl;
         }
     }
 
-    vector<BaseEntity*> secondVec = firstVec;
-
-    for (auto it = firstVec.begin(); it != firstVec.end(); ) {
-        if (dynamic_cast<Plain*>(*it) != nullptr) {
-            it = firstVec.erase(it);
-        } else {
-            ++it;
-        }
+    for (auto& pair : entitiesMap) {
+        delete pair.second;
+        pair.second = nullptr;
     }
-
-    for (auto it = secondVec.begin(); it != secondVec.end(); ) {
-        if (dynamic_cast<Employee*>(*it) != nullptr) {
-            it = secondVec.erase(it);
-        } else {
-            ++it;
-        }
-    }
-
-    printEntities("First vector (without Plain)", firstVec);
-    printEntities("Second vector (without Employee)", secondVec);
-
-    vector<BaseEntity*> uniqueObjects = firstVec;
-    for (BaseEntity* ptr : secondVec) {
-        if (find(uniqueObjects.begin(), uniqueObjects.end(), ptr) == uniqueObjects.end()) {
-            uniqueObjects.push_back(ptr);
-        }
-    }
-    for (BaseEntity* ptr : uniqueObjects) {
-        delete ptr;
-    }
+    entitiesMap.clear();
 
     _getch();
     return 0;
