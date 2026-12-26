@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>PlainDialog</class>
+ <widget class="QDialog" name="PlainDialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>420</width><height>356</height></rect>
+  </property>
+  <property name="windowTitle"><string>Новий рейс</string></property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item>
+    <layout class="QGridLayout" name="fieldsLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="idLabel">
+        <property name="text"><string>id:</string></property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="idEdit">
+        <property name="placeholderText"><string>1</string></property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="nameLabel">
+        <property name="text"><string>Назва літака:</string></property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="nameEdit">
+        <property name="placeholderText"><string>Boeing 737</string></property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="departureLabel">
+        <property name="text"><string>Звідки:</string></property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QLineEdit" name="departureEdit">
+        <property name="placeholderText"><string>Львів</string></property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="destinationLabel">
+        <property name="text"><string>Куди:</string></property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QLineEdit" name="destinationEdit">
+        <property name="placeholderText"><string>Київ</string></property>
+       </widget>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="flightNumberLabel">
+        <property name="text"><string>Номер рейсу:</string></property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QLineEdit" name="flightNumberEdit">
+        <property name="placeholderText"><string>PS101</string></property>
+       </widget>
+      </item>
+      <item row="5" column="0">
+       <widget class="QLabel" name="departureTimeLabel">
+        <property name="text"><string>Час відправлення:</string></property>
+       </widget>
+      </item>
+      <item row="5" column="1">
+       <widget class="QLineEdit" name="departureTimeEdit">
+        <property name="placeholderText"><string>14:30</string></property>
+       </widget>
+      </item>
+      <item row="6" column="0">
+       <widget class="QLabel" name="durationLabel">
+        <property name="text"><string>Тривалість, год:</string></property>
+       </widget>
+      </item>
+      <item row="6" column="1">
+       <widget class="QLineEdit" name="durationEdit">
+        <property name="placeholderText"><string>1.5</string></property>
+       </widget>
+      </item>
+      <item row="7" column="0">
+       <widget class="QLabel" name="seatsLabel">
+        <property name="text"><string>Кількість місць:</string></property>
+       </widget>
+      </item>
+      <item row="7" column="1">
+       <widget class="QLineEdit" name="seatsEdit">
+        <property name="placeholderText"><string>180</string></property>
+       </widget>
+      </item>
+    </layout>
+   </item>
+   <item>
+     <spacer name="verticalSpacer">
+      <property name="orientation"><enum>Qt::Vertical</enum></property>
+      <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+     </spacer>
+   </item>
+   <item>
+    <widget class="QPushButton" name="createButton">
+        <property name="text"><string>Створити</string></property>
+       </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
