@@ -3,12 +3,15 @@
  <class>EmployeeListDialog</class>
  <widget class="QDialog" name="EmployeeListDialog">
   <property name="geometry">
-   <rect><x>0</x><y>0</y><width>620</width><height>300</height></rect>
+   <rect><x>0</x><y>0</y><width>820</width><height>300</height></rect>
   </property>
   <property name="windowTitle"><string>Список працівників</string></property>
   <layout class="QVBoxLayout" name="mainLayout">
    <item>
-    <widget class="QListWidget" name="listWidget"/>
+    <widget class="QTableView" name="tableView">
+      <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+      <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+     </widget>
    </item>
   </layout>
  </widget>

@@ -1,13 +1,25 @@
 #include "employeelistdialog.h"
 #include "ui_employeelistdialog.h"
 
-#include <QListWidgetItem>
+#include <QSqlTableModel>
 
-EmployeeListDialog::EmployeeListDialog(QWidget *parent)
-    : QDialog(parent), ui(new Ui::EmployeeListDialog)
+EmployeeListDialog::EmployeeListDialog(const QSqlDatabase &db, QWidget *parent)
+    : QDialog(parent), ui(new Ui::EmployeeListDialog), model(new QSqlTableModel(this, db))
 {
     ui->setupUi(this);
-    ui->listWidget->setWordWrap(true);
+
+    model->setTable("employees");
+    model->setHeaderData(0, Qt::Horizontal, "id");
+    model->setHeaderData(1, Qt::Horizontal, "Прізвище");
+    model->setHeaderData(2, Qt::Horizontal, "Ім'я");
+    model->setHeaderData(3, Qt::Horizontal, "Посада");
+    model->setHeaderData(4, Qt::Horizontal, "Дата народження");
+    model->setHeaderData(5, Qt::Horizontal, "Телефон");
+    model->setHeaderData(6, Qt::Horizontal, "Пошта");
+    model->setHeaderData(7, Qt::Horizontal, "Оклад");
+    model->setHeaderData(8, Qt::Horizontal, "Прийнятий");
+    ui->tableView->setModel(model);
+    refresh();
 }
 
 EmployeeListDialog::~EmployeeListDialog()
@@ -15,10 +27,8 @@ EmployeeListDialog::~EmployeeListDialog()
     delete ui;
 }
 
-void EmployeeListDialog::showObjects(const QList<Employee *> &objects)
+void EmployeeListDialog::refresh()
 {
-    ui->listWidget->clear();
-    for (const Employee *object : objects) {
-        new QListWidgetItem(QString::fromStdString(object->toString()).replace('\n', "; "), ui->listWidget);
-    }
+    model->select();
+    ui->tableView->resizeColumnsToContents();
 }

@@ -1,22 +1,24 @@
 #pragma once
 
 #include <QDialog>
-#include <QList>
-#include "practise4.h"
+#include <QSqlDatabase>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class PlainListDialog; }
 QT_END_NAMESPACE
 
+class QSqlTableModel;
+
 class PlainListDialog : public QDialog {
     Q_OBJECT
 
 public:
-    explicit PlainListDialog(QWidget *parent = nullptr);
+    explicit PlainListDialog(const QSqlDatabase &db, QWidget *parent = nullptr);
     ~PlainListDialog();
 
-    void showObjects(const QList<Plain *> &objects);
+    void refresh();
 
 private:
     Ui::PlainListDialog *ui;
+    QSqlTableModel *model;
 };

@@ -1,13 +1,24 @@
 #include "plainlistdialog.h"
 #include "ui_plainlistdialog.h"
 
-#include <QListWidgetItem>
+#include <QSqlTableModel>
 
-PlainListDialog::PlainListDialog(QWidget *parent)
-    : QDialog(parent), ui(new Ui::PlainListDialog)
+PlainListDialog::PlainListDialog(const QSqlDatabase &db, QWidget *parent)
+    : QDialog(parent), ui(new Ui::PlainListDialog), model(new QSqlTableModel(this, db))
 {
     ui->setupUi(this);
-    ui->listWidget->setWordWrap(true);
+
+    model->setTable("plains");
+    model->setHeaderData(0, Qt::Horizontal, "id");
+    model->setHeaderData(1, Qt::Horizontal, "Літак");
+    model->setHeaderData(2, Qt::Horizontal, "Звідки");
+    model->setHeaderData(3, Qt::Horizontal, "Куди");
+    model->setHeaderData(4, Qt::Horizontal, "Рейс");
+    model->setHeaderData(5, Qt::Horizontal, "Відправлення");
+    model->setHeaderData(6, Qt::Horizontal, "Тривалість");
+    model->setHeaderData(7, Qt::Horizontal, "Місць");
+    ui->tableView->setModel(model);
+    refresh();
 }
 
 PlainListDialog::~PlainListDialog()
@@ -15,10 +26,8 @@ PlainListDialog::~PlainListDialog()
     delete ui;
 }
 
-void PlainListDialog::showObjects(const QList<Plain *> &objects)
+void PlainListDialog::refresh()
 {
-    ui->listWidget->clear();
-    for (const Plain *object : objects) {
-        new QListWidgetItem(QString::fromStdString(object->toString()), ui->listWidget);
-    }
+    model->select();
+    ui->tableView->resizeColumnsToContents();
 }

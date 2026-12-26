@@ -7,19 +7,23 @@
 #include "plainlistdialog.h"
 
 #include <QApplication>
+#include <QMessageBox>
 
 MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent), ui(new Ui::MainWindow),
-      employeeList(new EmployeeListDialog(this)),
-      plainList(new PlainListDialog(this))
+    : QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+
+    dbManager.connectToDataBase();
+    if (!dbManager.createTables())
+        QMessageBox::warning(this, "Помилка", "Не вдалося створити таблиці бази даних.");
+
+    employeeList = new EmployeeListDialog(dbManager.getDB(), this);
+    plainList = new PlainListDialog(dbManager.getDB(), this);
 }
 
 MainWindow::~MainWindow()
 {
-    qDeleteAll(employees);
-    qDeleteAll(plains);
     delete ui;
 }
 
@@ -39,16 +43,24 @@ void MainWindow::on_createPlainButton_clicked()
 
 void MainWindow::addEmployee(Employee *employee)
 {
-    employees.append(employee);
-    employeeList->showObjects(employees);
-    ui->statusbar->showMessage("Працівника створено", 3000);
+    if (dbManager.inserIntoTable(*employee)) {
+        employeeList->refresh();
+        ui->statusbar->showMessage("Працівника збережено", 3000);
+    } else {
+        QMessageBox::warning(this, "Помилка", "Не вдалося зберегти. Можливо, такий id уже є.");
+    }
+    delete employee;
 }
 
 void MainWindow::addPlain(Plain *plain)
 {
-    plains.append(plain);
-    plainList->showObjects(plains);
-    ui->statusbar->showMessage("Рейс створено", 3000);
+    if (dbManager.inserIntoTable(*plain)) {
+        plainList->refresh();
+        ui->statusbar->showMessage("Рейс збережено", 3000);
+    } else {
+        QMessageBox::warning(this, "Помилка", "Не вдалося зберегти. Можливо, такий id уже є.");
+    }
+    delete plain;
 }
 
 void MainWindow::on_toggleEmployeesButton_clicked()

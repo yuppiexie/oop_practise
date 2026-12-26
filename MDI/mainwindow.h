@@ -1,9 +1,9 @@
 #pragma once
 
-#include <QList>
 #include <QMainWindow>
 #include "practise1.h"
 #include "practise4.h"
+#include "sqlitedbmanager.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -30,8 +30,7 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
-    EmployeeListDialog *employeeList;
-    PlainListDialog *plainList;
-    QList<Employee *> employees;
-    QList<Plain *> plains;
+    SqliteDBManager dbManager;
+    EmployeeListDialog *employeeList = nullptr;
+    PlainListDialog *plainList = nullptr;
 };
