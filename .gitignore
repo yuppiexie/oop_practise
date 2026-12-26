@@ -1,4 +1,3 @@
-cat << 'EOF' > .gitignore
 *.exe
 *.obj
 *.o
@@ -10,6 +9,5 @@ cat << 'EOF' > .gitignore
 *.ilk
 
 .vscode/
-
-git commit
-EOF
+build/
+*.user
