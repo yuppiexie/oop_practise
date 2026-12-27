@@ -26,6 +26,8 @@ add_executable(MDI WIN32
     plainlistdialog.cpp
     plainlistdialog.h
     plainlistdialog.ui
+    logger.cpp
+    logger.h
     sqlitedbmanager.cpp
     sqlitedbmanager.h
     practise1.cpp

@@ -1,7 +1,10 @@
 #include "plainlistdialog.h"
 #include "ui_plainlistdialog.h"
 
+#include <QDebug>
+#include <QSqlError>
 #include <QSqlTableModel>
+#include <stdexcept>
 
 PlainListDialog::PlainListDialog(const QSqlDatabase &db, QWidget *parent)
     : QDialog(parent), ui(new Ui::PlainListDialog), model(new QSqlTableModel(this, db))
@@ -28,6 +31,11 @@ PlainListDialog::~PlainListDialog()
 
 void PlainListDialog::refresh()
 {
-    model->select();
+    try {
+        if (!model->select())
+            throw std::runtime_error(model->lastError().text().toStdString());
+    } catch (const std::runtime_error &e) {
+        qWarning() << "Не вдалося прочитати таблицю:" << e.what();
+    }
     ui->tableView->resizeColumnsToContents();
 }

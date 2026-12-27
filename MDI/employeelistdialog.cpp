@@ -1,7 +1,10 @@
 #include "employeelistdialog.h"
 #include "ui_employeelistdialog.h"
 
+#include <QDebug>
+#include <QSqlError>
 #include <QSqlTableModel>
+#include <stdexcept>
 
 EmployeeListDialog::EmployeeListDialog(const QSqlDatabase &db, QWidget *parent)
     : QDialog(parent), ui(new Ui::EmployeeListDialog), model(new QSqlTableModel(this, db))
@@ -29,6 +32,11 @@ EmployeeListDialog::~EmployeeListDialog()
 
 void EmployeeListDialog::refresh()
 {
-    model->select();
+    try {
+        if (!model->select())
+            throw std::runtime_error(model->lastError().text().toStdString());
+    } catch (const std::runtime_error &e) {
+        qWarning() << "Не вдалося прочитати таблицю:" << e.what();
+    }
     ui->tableView->resizeColumnsToContents();
 }

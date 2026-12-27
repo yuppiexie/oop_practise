@@ -4,6 +4,7 @@
 #include <QDebug>
 #include <QSqlError>
 #include <QSqlQuery>
+#include <stdexcept>
 
 SqliteDBManager::~SqliteDBManager()
 {
@@ -18,8 +19,16 @@ void SqliteDBManager::connectToDataBase()
     db = QSqlDatabase::addDatabase("QSQLITE");
     db.setDatabaseName(QCoreApplication::applicationDirPath() + "/mdi.sqlite");
 
-    if (!db.open())
-        qDebug() << "Не вдалося відкрити базу даних:" << db.lastError().text();
+    try {
+        if (!db.open())
+            throw std::runtime_error(db.lastError().text().toStdString());
+    } catch (const std::runtime_error &e) {
+        qCritical() << "Не вдалося відкрити базу даних:" << e.what();
+        db.setDatabaseName(":memory:");
+        if (!db.open())
+            throw;
+        qWarning() << "Використовується тимчасова база даних у пам'яті";
+    }
 }
 
 void SqliteDBManager::closeDataBase()
@@ -35,36 +44,38 @@ QSqlDatabase SqliteDBManager::getDB()
 
 bool SqliteDBManager::createTables()
 {
-    QSqlQuery query(db);
+    try {
+        QSqlQuery query(db);
 
-    const bool employeesOk = query.exec(
-        "CREATE TABLE IF NOT EXISTS employees ("
-        "id INTEGER PRIMARY KEY, "
-        "surname TEXT NOT NULL, "
-        "name TEXT NOT NULL, "
-        "position TEXT NOT NULL, "
-        "birth_date TEXT NOT NULL, "
-        "phone TEXT NOT NULL, "
-        "email TEXT NOT NULL, "
-        "salary REAL NOT NULL, "
-        "hire_date TEXT NOT NULL)");
-    if (!employeesOk)
-        qDebug() << query.lastError().text();
+        if (!query.exec(
+            "CREATE TABLE IF NOT EXISTS employees ("
+            "id INTEGER PRIMARY KEY, "
+            "surname TEXT NOT NULL, "
+            "name TEXT NOT NULL, "
+            "position TEXT NOT NULL, "
+            "birth_date TEXT NOT NULL, "
+            "phone TEXT NOT NULL, "
+            "email TEXT NOT NULL, "
+            "salary REAL NOT NULL, "
+            "hire_date TEXT NOT NULL)"))
+            throw std::runtime_error(query.lastError().text().toStdString());
 
-    const bool plainsOk = query.exec(
-        "CREATE TABLE IF NOT EXISTS plains ("
-        "id INTEGER PRIMARY KEY, "
-        "name TEXT NOT NULL, "
-        "departure TEXT NOT NULL, "
-        "destination TEXT NOT NULL, "
-        "flight_number TEXT NOT NULL, "
-        "departure_time TEXT NOT NULL, "
-        "duration REAL NOT NULL, "
-        "seats INTEGER NOT NULL)");
-    if (!plainsOk)
-        qDebug() << query.lastError().text();
-
-    return employeesOk && plainsOk;
+        if (!query.exec(
+            "CREATE TABLE IF NOT EXISTS plains ("
+            "id INTEGER PRIMARY KEY, "
+            "name TEXT NOT NULL, "
+            "departure TEXT NOT NULL, "
+            "destination TEXT NOT NULL, "
+            "flight_number TEXT NOT NULL, "
+            "departure_time TEXT NOT NULL, "
+            "duration REAL NOT NULL, "
+            "seats INTEGER NOT NULL)"))
+            throw std::runtime_error(query.lastError().text().toStdString());
+    } catch (const std::runtime_error &e) {
+        qCritical() << "Помилка створення таблиць:" << e.what();
+        return false;
+    }
+    return true;
 }
 
 bool SqliteDBManager::inserIntoTable(const Employee &object)
@@ -83,8 +94,11 @@ bool SqliteDBManager::inserIntoTable(const Employee &object)
     query.addBindValue(object.salary);
     query.addBindValue(QString::fromStdString(object.hireDate));
 
-    if (!query.exec()) {
-        qDebug() << query.lastError().text();
+    try {
+        if (!query.exec())
+            throw std::runtime_error(query.lastError().text().toStdString());
+    } catch (const std::runtime_error &e) {
+        qCritical() << "Помилка збереження працівника:" << e.what();
         return false;
     }
     return true;
@@ -105,8 +119,11 @@ bool SqliteDBManager::inserIntoTable(const Plain &object)
     query.addBindValue(object.duration);
     query.addBindValue(object.seats);
 
-    if (!query.exec()) {
-        qDebug() << query.lastError().text();
+    try {
+        if (!query.exec())
+            throw std::runtime_error(query.lastError().text().toStdString());
+    } catch (const std::runtime_error &e) {
+        qCritical() << "Помилка збереження рейсу:" << e.what();
         return false;
     }
     return true;
